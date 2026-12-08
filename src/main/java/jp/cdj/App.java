@@ -31,6 +31,13 @@ public class App {
 
     public static void main(String[] args) { SpringApplication.run(App.class, args); }
 
+    // Behind Cloudflare the connecting address is Cloudflare's edge; the visitor's is in this header.
+    // shortcut: trusted as sent, so someone reaching the server without Cloudflare could fake it; firewall the origin if that matters
+    static String clientIp(HttpServletRequest req) {
+        String cf = req.getHeader("CF-Connecting-IP");
+        return cf != null && !cf.isBlank() && cf.length() <= 45 ? cf : req.getRemoteAddr();
+    }
+
     // Owner = this browser's cookie, else the IP (one record per IP). Neither is ever sent back in a body.
     // A phone or proxy can change IP between two requests, so the IP alone is not enough.
     private Map<String, Object> own(String token, HttpServletRequest req) {
@@ -38,7 +45,7 @@ public class App {
             select id, nickname, picks, token from main.cdj_pick
             where token = ? or ip = ?
             order by (token = ?) desc nulls last limit 1
-            """, token, req.getRemoteAddr(), token);
+            """, token, clientIp(req), token);
         return rows.isEmpty() ? null : rows.get(0);
     }
 
@@ -83,7 +90,7 @@ public class App {
                 db.update("""
                     insert into main.cdj_pick (ip, nickname, picks) values (?, ?, ?)
                     on conflict (ip) do update set nickname = excluded.nickname, picks = excluded.picks, updated_at = now()
-                    """, req.getRemoteAddr(), nick, String.join(",", e.picks()));
+                    """, clientIp(req), nick, String.join(",", e.picks()));
             else
                 db.update("update main.cdj_pick set nickname = ?, picks = ?, updated_at = now() where id = ?",
                         nick, String.join(",", e.picks()), row.get("id"));
