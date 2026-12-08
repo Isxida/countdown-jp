@@ -129,6 +129,16 @@ nav button[aria-selected=true] .stamp.day{color:#fff}
 .show,dialog{border:3px solid transparent;background:linear-gradient(var(--c,#fff),var(--c,#fff)) padding-box,var(--galaxy-rim) border-box}
 .show{border-radius:7px}
 dialog{border-width:5px;padding:16px}
+/* progress towards unlocking "¡Compara!" */
+footer{flex-wrap:wrap}
+#progress{flex-basis:100%;margin:0;color:#fff;text-align:center;font-size:.9rem;line-height:1.35}
+#progress span{display:flex;gap:4px;width:min(320px,100%);margin:0 auto 5px}
+#progress i{flex:1;height:7px;border-radius:7px;background:#ffffff38}
+#progress i.on{background:var(--galaxy-rim);outline:1px solid #cfe0ff}
+nav button:not(.done)::after{content:"";position:absolute;top:3px;right:3px;width:16px;height:16px;border:2px dashed currentColor;border-radius:50%;opacity:.55}
+main{padding-bottom:150px}
+#toast{bottom:135px}
+@media (min-width:900px){main#app{padding-bottom:0}.board{padding-bottom:150px}nav button:not(.done)::after{width:24px;height:24px;top:8px;right:8px}}
 </style>
 </head>
 <body>
@@ -243,6 +253,7 @@ dialog{border-width:5px;padding:16px}
 </main>
 
 <footer id="bar" hidden>
+  <p id="progress" aria-live="polite"></p>
   <button class="btn" id="save">Guardar</button>
   <button class="btn" id="compare" hidden>¡Compara!</button>
   <button class="btn" id="stop" hidden>Quitar comparación</button>
@@ -338,10 +349,17 @@ function render(fresh) {
   $('days').replaceChildren(...data.map((x, i) => {
     const tab = el('button', {role: 'tab', ariaSelected: i === day, onclick: () => { day = i; render(); scrollTo(0, 0); }},
       `${x.date.slice(0, 2)}/${x.date.slice(2)}`, el('small', {textContent: x.dow + '.'}));
-    if (saved.has(x.date)) { tab.append(stamp('mine day', justSaved.has(x.date))); tab.title = 'Guardado'; }
+    if (saved.has(x.date)) { tab.className = 'done'; tab.append(stamp('mine day', justSaved.has(x.date))); tab.title = 'Guardado'; }
     return tab;
   }));
   $('compare').hidden = !unlocked();
+  const pending = data.filter(x => !saved.has(x.date));
+  const unsaved = pending.some(x => [...picks].some(id => id.startsWith(x.date)));
+  $('progress').replaceChildren(
+    el('span', {ariaHidden: true}, ...data.map(x => el('i', {className: saved.has(x.date) ? 'on' : ''}))),
+    pending.length
+      ? `${saved.size} de ${data.length} días listos · Faltan: ${pending.map(x => x.date.slice(0, 2) + '/' + x.date.slice(2)).join(', ')}` + (unsaved ? ' · ¡Toca Guardar!' : '')
+      : `¡${data.length} de ${data.length} días listos! Ya puedes comparar`);
 
   const hours = el('div');
   for (let i = first; i < last; i++) hours.append(el('div', {className: 'hour', textContent: i}));
