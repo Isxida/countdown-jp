@@ -141,6 +141,11 @@ main{padding-bottom:150px}
 @media (min-width:900px){main#app{padding-bottom:0}.board{padding-bottom:150px}nav button:not(.done)::after{width:24px;height:24px;top:8px;right:8px}}
 #people strong{min-width:4ch;text-align:center;font-variant-numeric:tabular-nums}
 #people strong small{display:block;font-weight:400;font-size:.7rem;color:#4a5b70}
+#people .nick small{display:block;font-size:.75rem;color:#4a5b70}
+@property --spin{syntax:'<angle>';inherits:false;initial-value:0deg}
+#people div.best{padding:6px 8px;border:3px solid transparent;border-radius:14px;background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from var(--spin),#e53935,#fb8c00,#fdd835,#43a047,#1e88e5,#8e24aa,#e53935) border-box;animation:rainbow 3s linear infinite}
+@keyframes rainbow{to{--spin:360deg}}
+@media (prefers-reduced-motion:reduce){#people div.best{animation:none}}
 </style>
 </head>
 <body>
@@ -480,7 +485,12 @@ $('compare').onclick = async () => {
     const people = (await api('people')).filter(p => p.id !== me.id);
     // share of the festival days that person has at least one saved pick in
     const filled = p => { const ids = [...split(p.picks)]; return data.filter(x => ids.some(id => id.startsWith(x.date))).length; };
-    $('people').replaceChildren(...people.map(p => el('div', {}, p.nickname,
+    // most shows in common first; whoever shares the top match gets the rainbow rim
+    const score = new Map(people.map(p => [p, match(picks, split(p.picks), '') ?? 0]));
+    people.sort((a, b) => score.get(b) - score.get(a));
+    const best = score.get(people[0]);
+    $('people').replaceChildren(...people.map(p => el('div', {className: best && score.get(p) === best ? 'best' : ''},
+      el('span', {className: 'nick'}, p.nickname, el('small', {textContent: `${score.get(p)}% match`})),
       el('strong', {}, Math.round(100 * filled(p) / data.length) + '%', el('small', {textContent: `${filled(p)}/${data.length} días`})),
       el('button', {className: 'btn', textContent: 'Comparar',
         onclick: () => { other = {nickname: p.nickname, picks: split(p.picks)}; $('dlg').close(); render(); scrollTo(0, 0); }}))));

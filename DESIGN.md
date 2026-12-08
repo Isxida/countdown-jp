@@ -19,5 +19,6 @@ Todo elemento nuevo de la interfaz sigue el estilo galaxia. Aplica de aquí en a
 
 - **Botones de la portada y la historia** (`.capsule`): doble anillo blanco, igual que la cápsula "2627" del logo.
 - **Colores de escenario:** EARTH, GALAXY, COSMO y MOON conservan su color; el galaxia va en el borde.
+- **Mayor match en la lista de comparar:** borde arcoíris giratorio.
 - **Sellos OK:** rojo para lo propio, azul para la persona comparada.
 - **Controles de navegación** (fechas y cambio de nickname): planos, para que se lea cuál está activo.
