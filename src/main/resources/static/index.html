@@ -304,10 +304,16 @@ async function api(path, body) {
   return json;
 }
 
-async function save(nick) {
-  me = await api('me', {nickname: nick, picks: [...picks]});
-  nickname = me.nickname; localStorage.removeItem(DRAFT);
-  $('rename').textContent = nickname + ' ✎';
+// one request at a time, so an older autosave can never overwrite a newer one
+let saving = Promise.resolve();
+function save(nick) {
+  return saving = saving.catch(() => {}).then(async () => {
+    const sent = [...picks];
+    me = await api('me', {nickname: nick, picks: sent});
+    nickname = me.nickname;
+    if (String(sent) === String([...picks])) localStorage.removeItem(DRAFT);
+    $('rename').textContent = nickname + ' ✎';
+  });
 }
 
 const savedDays = () => new Set((data || []).map(x => x.date).filter(d => me?.picks.split(',').some(id => id.startsWith(d))));
@@ -327,11 +333,11 @@ function celebrate() {
 }
 
 // returns the message for the Save button
-async function saveDaysAndStamp() {
+async function saveDaysAndStamp(fresh) {
   const before = savedDays(), wasUnlocked = unlocked(), first = !me.picks;
   await save(nickname);
   justSaved = new Set([...savedDays()].filter(d => !before.has(d)));
-  render();
+  render(fresh);
   justSaved = new Set();
   if (!wasUnlocked && unlocked()) celebrate();
   return first ? '¡Guardado!' : '¡Actualizado!';
@@ -420,7 +426,8 @@ function openInfo(id, d, time, len, stage, name) {
 }
 
 function toggle(id, d, start, len) {
-  if (!picks.delete(id)) {
+  const adding = !picks.delete(id);
+  if (adding) {
     for (let stage = 0; stage < d.stages.length; stage++)
       for (const [time, l, name] of d.stages[stage]) {
         const s = mins(time);
@@ -431,6 +438,9 @@ function toggle(id, d, start, len) {
   }
   localStorage.setItem(DRAFT, [...picks]); // unsaved progress survives closing the tab
   render(id);
+  // picking a show that starts between 18:00 and 20:00 saves everything
+  if (adding && start >= 18 * 60 && start <= 20 * 60)
+    saveDaysAndStamp(id).then(() => toast('Guardado automático'), e => toast(e.message));
 }
 
 function show(joined) {
