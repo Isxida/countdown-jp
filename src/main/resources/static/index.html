@@ -13,7 +13,7 @@ button{cursor:pointer}
 [hidden]{display:none!important}
 #landing{--step:0;position:relative;isolation:isolate;overflow:hidden;min-height:100svh;display:grid;grid-template-columns:min(620px,100%);align-content:center;justify-content:center;text-align:center;padding:24px 24px 18svh;color:#fff;background:#04101f}
 /* the horizon from the logo; it rises with every scene */
-#landing::after{content:"";position:absolute;z-index:-1;left:50%;top:calc(88% - var(--step)*3%);width:max(220vw,1400px);aspect-ratio:1;border-radius:50%;translate:-50% 0;
+#landing::after{content:"";position:absolute;z-index:-2;left:50%;top:calc(88% - var(--step)*3%);width:max(220vw,1400px);aspect-ratio:1;border-radius:50%;translate:-50% 0;
   background:radial-gradient(circle at 50% 0,#2f86d6,#0d4687 9%,#07264d 20%,#04101f 40%);box-shadow:0 -2px 0 #bfe3ff,0 -14px 42px #3d9be9b3;transition:top .9s cubic-bezier(.16,1,.3,1)}
 .scene{display:grid;justify-items:center;gap:24px;animation:enter .6s cubic-bezier(.16,1,.3,1)}
 @keyframes enter{from{opacity:0;translate:0 18px;filter:blur(6px)}}
@@ -35,6 +35,12 @@ button{cursor:pointer}
 .stamps .stamp.other{color:#5fa8ff}
 @media (prefers-reduced-motion:reduce){.scene{animation:none}#landing::after,.capsule{transition:none}}
 h1{margin:0}
+/* weightless Japan icons; x/y = wide screens, mx/my = phones (top and bottom, clear of the text) */
+.float{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.float svg{position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:1;animation:drift var(--t) ease-in-out infinite alternate;animation-delay:calc(var(--t)*-.37)}
+@keyframes drift{from{translate:-10px -18px;rotate:-12deg}50%{translate:12px 2px}to{translate:-4px 20px;rotate:11deg}}
+@media (max-width:899px){.float svg{left:var(--mx);top:var(--my);width:calc(var(--w)*.45)}}
+@media (prefers-reduced-motion:reduce){.float svg{animation:none}}
 .logo{display:block;width:100%;aspect-ratio:1640/960;background:#04101f url(logo.webp) center/122% auto}
 #match{background:#04101f;color:#fff;text-align:center;padding:0 4px 10px;font-weight:700}
 #match ul{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;list-style:none;margin:6px 0 0;padding:0}
@@ -43,7 +49,14 @@ h1{margin:0}
 .show i{display:block;font-style:normal;font-weight:400;font-size:9px}
 #info h3{margin:0}
 #info a{color:#0063b3}
-#info .btn{color:#fff}
+#info form{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:20px}
+/* galaxy: tiny stars over two nebulae on deep space */
+#info .btn{min-width:128px;padding:12px 22px;border:2px solid #cfe0ff;border-radius:99px;color:#fff;text-shadow:0 1px 3px #000;
+  background:radial-gradient(1.5px 1.5px at 16% 30%,#fff 50%,#0000),radial-gradient(1px 1px at 34% 72%,#fff 50%,#0000),radial-gradient(1px 1px at 57% 20%,#cfe6ff 50%,#0000),radial-gradient(1.5px 1.5px at 74% 64%,#fff 50%,#0000),radial-gradient(1px 1px at 88% 28%,#ffe9a8 50%,#0000),
+    radial-gradient(70% 120% at 18% 100%,#7b2f9e,#0000 70%),radial-gradient(60% 110% at 90% 0,#1670c4,#0000 70%),#0b1030;
+  transition:scale .2s cubic-bezier(.16,1,.3,1)}
+#info .btn:hover{scale:1.05}#info .btn:active{scale:.97}
+@media (prefers-reduced-motion:reduce){#info .btn{transition:none}}
 #join{display:grid;justify-items:center;gap:20px;width:100%}
 #nick{width:min(320px,100%);padding:14px 20px;border:3px solid #fff;border-radius:99px;background:#fff;color:#04101f;text-align:center;font-size:1.25rem;font-weight:700;caret-color:#0063b3}
 #nick::placeholder{color:#4a5b70;font-weight:400}
@@ -74,25 +87,103 @@ footer{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;justify-conte
 dialog{border:0;border-radius:12px;width:min(360px,92vw)}
 #people div{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #ddd}
 #legend{text-align:center;font-weight:700;padding:6px}
+#deco{display:none}
+nav button{position:relative}
+@media (max-width:899px){nav button{padding:24px 0 6px}.stamp.day{width:20px;height:20px}}
+.stamp.day{width:26px;height:26px;right:1px;bottom:auto;top:1px}
+nav button[aria-selected=true] .stamp.day{color:#fff}
+/* unlocked once every day is saved */
+#compare{border:2px solid #cfe0ff;border-radius:99px;text-shadow:0 1px 3px #000;
+  background:radial-gradient(1.5px 1.5px at 14% 30%,#fff 50%,#0000),radial-gradient(1px 1px at 38% 76%,#fff 50%,#0000),radial-gradient(1px 1px at 66% 22%,#cfe6ff 50%,#0000),radial-gradient(1.5px 1.5px at 85% 66%,#ffe9a8 50%,#0000),
+    radial-gradient(70% 120% at 18% 100%,#7b2f9e,#0000 70%),radial-gradient(60% 110% at 90% 0,#1670c4,#0000 70%),#0b1030;
+  animation:unlock .9s cubic-bezier(.16,1,.3,1)}
+@keyframes unlock{from{scale:0;rotate:-200deg;opacity:0}}
+/* full-screen galaxy burst, in the spirit of TikTok's galaxy gift */
+.burst{position:fixed;inset:0;z-index:20;pointer-events:none;display:grid;place-items:center;overflow:hidden;animation:fade 2.6s forwards}
+.burst::before{content:"";width:150vmax;aspect-ratio:1;border-radius:50%;animation:swirl 2.6s cubic-bezier(.16,1,.3,1) forwards;
+  background:conic-gradient(#0b1030,#7b2f9e,#0b1030,#1670c4,#0b1030,#d45fae,#0b1030,#1670c4,#0b1030);mask:radial-gradient(closest-side,#000 20%,#0000)}
+.burst b{position:absolute;color:#fff;font:italic 900 clamp(2rem,9vw,4.5rem)/1.1 "Helvetica Neue",Arial,sans-serif;text-transform:uppercase;text-align:center;text-shadow:0 3px 12px #000;animation:unlock 1s cubic-bezier(.16,1,.3,1)}
+.burst i{position:absolute;width:6px;aspect-ratio:1;border-radius:50%;background:#fff;animation:fly 2s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes swirl{from{scale:0;rotate:0deg}to{scale:1;rotate:220deg}}
+@keyframes fly{from{translate:0 0;scale:0}to{translate:var(--dx) var(--dy);scale:1}}
+@keyframes fade{0%,75%{opacity:1}to{opacity:0}}
+@media (prefers-reduced-motion:reduce){#compare{animation:none}}
+/* wide screens: dates 20% | logo + timetable 60% | floating icons 20% */
 @media (min-width:900px){
-  #app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,640px);max-width:none;padding:0}
-  .side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;background:#04101f}
-  .side>*{width:min(100%,760px);margin-inline:auto}
-  .board{padding-bottom:90px}
-  footer{left:auto;width:640px}
-  #toast{left:calc(100% - 320px)}
+  #app{max-width:none;min-height:100vh;padding:0;background:#04101f}
+  .side{width:60%;margin-left:20%}
+  .side .logo{width:min(460px,100%);margin-inline:auto}
+  .board{width:60%;margin-left:20%;background:#fff;padding:8px 8px 90px}
+  nav{position:fixed;top:0;bottom:0;left:0;width:20%;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:0 2.5%}
+  nav button{border-radius:12px;padding:16px 0;font-size:1.5rem;background:#e8f4ff;color:#231815}
+  nav button small{font-size:.95rem}
+  #deco{display:block;position:fixed;inset:0 0 0 80%;z-index:0}
+  footer{left:20%;right:20%}
+  #compare{position:fixed;left:2.5%;bottom:24px;width:15%;padding:16px 0;font-size:1.3rem}
+  .top{padding:12px 16px;font-size:1.15rem}
+  .stage{font-size:1rem;padding:12px 0}
+  .cols{grid-template-columns:52px repeat(4,1fr)}
+  .show{font-size:15px;padding:4px 7px}
+  .show small,.show i{font-size:12px}
+  .stamp{width:56px;height:56px;right:4px;bottom:4px}
+  .stamp.other{left:4px;right:auto}
 }
 @media (max-width:360px){footer{gap:4px;padding:8px 4px}footer .btn{padding:8px;font-size:13px}}
 </style>
 </head>
 <body>
-<svg hidden><symbol id="ok" viewBox="0 0 100 100" fill="none" stroke="currentColor">
+<svg hidden><symbol id="ticket" viewBox="0 0 100 100">
+  <path fill="currentColor" d="M4 26H96V42A8 8 0 0 0 96 58V74H4V58A8 8 0 0 0 4 42Z"/>
+  <path stroke="#04101f" stroke-width="2.5" stroke-dasharray="4 4" d="M70 28V72"/>
+  <path fill="#04101f" d="M16 38H58V46H16ZM16 54H46V59H16ZM16 63H38V67H16ZM83 40L86 47L93 47L88 52L90 59L83 55L76 59L78 52L73 47L80 47Z"/>
+</symbol><symbol id="ok" viewBox="0 0 100 100" fill="none" stroke="currentColor">
   <circle cx="50" cy="50" r="45" stroke-width="7" stroke-linecap="round" stroke-dasharray="262 21" transform="rotate(-60 50 50)"/>
   <circle cx="37" cy="50" r="17" stroke-width="8"/>
   <path d="M63 31V69M82 31L65 51L83 69" stroke-width="8"/>
 </symbol></svg>
 
 <section id="landing" hidden>
+  <div class="float" id="japan" aria-hidden="true">
+    <!-- torii -->
+    <svg viewBox="0 0 100 100" style="--x:9%;--y:12%;--mx:6%;--my:7%;--w:130px;--t:7s" fill="#e8503a">
+      <path d="M4 16Q50 28 96 16L93 29Q50 39 7 29Z"/><path d="M14 42H86V50H14ZM24 32H34L31 92H21ZM66 32H76L79 92H69ZM46 33H54V43H46Z"/></svg>
+    <!-- sakura -->
+    <svg viewBox="-50 -50 100 100" style="--x:20%;--y:40%;--mx:80%;--my:9%;--w:96px;--t:9s" fill="#f6a8c5">
+      <g id="petals"><path id="petal" d="M0 -4C-22 -16 -20 -42 -8 -45L0 -37L8 -45C20 -42 22 -16 0 -4Z"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/></g><circle r="8" fill="#ffd34d"/></svg>
+    <!-- Fuji -->
+    <svg viewBox="0 0 100 100" style="--x:7%;--y:62%;--mx:7%;--my:76%;--w:150px;--t:8s">
+      <path fill="#4d8fd6" d="M2 80L37 28Q50 22 63 28L98 80Z"/><path fill="#fff" d="M25 46L37 28Q50 22 63 28L75 46L66 42L58 51L50 43L41 51L34 42Z"/></svg>
+    <!-- chochin lantern -->
+    <svg viewBox="0 0 100 100" style="--x:81%;--y:11%;--mx:79%;--my:78%;--w:128px;--t:10s">
+      <path fill="#231815" d="M34 12H66V22H34ZM34 78H66V88H34ZM48 2H52V12H48ZM48 88H52V99H48Z" stroke="#7c93b3"/><ellipse cx="50" cy="50" rx="32" ry="29" fill="#e8503a"/><path fill="none" stroke="#a92b1c" stroke-width="2" d="M22 36Q50 42 78 36M18 50Q50 57 82 50M22 64Q50 70 78 64"/></svg>
+    <!-- onigiri -->
+    <svg viewBox="0 0 100 100" style="--x:73%;--y:41%;--mx:62%;--my:87%;--w:100px;--t:7.5s">
+      <path fill="#fff" d="M50 10Q60 10 68 24L88 60Q99 86 72 88H28Q1 86 12 60L32 24Q40 10 50 10Z"/><path fill="#1d3b2f" d="M33 58H67V88H33Z"/></svg>
+    <!-- dango -->
+    <svg viewBox="0 0 100 100" style="--x:84%;--y:60%;--mx:30%;--my:88%;--w:136px;--t:8.5s">
+      <path stroke="#d9b077" stroke-width="5" stroke-linecap="round" d="M12 88L80 20"/><circle cx="68" cy="32" r="15" fill="#f6a8c5"/><circle cx="48" cy="52" r="15" fill="#fff"/><circle cx="28" cy="72" r="15" fill="#9fd47a"/></svg>
+  </div>
+
+  <div class="float" id="tickets" aria-hidden="true" hidden>
+    <svg viewBox="0 0 100 100" style="--x:8%;--y:13%;--mx:6%;--my:7%;--w:150px;--t:8s;color:#ffd34d"><use href="#ticket"/></svg>
+    <svg viewBox="0 0 100 100" style="--x:19%;--y:41%;--mx:76%;--my:8%;--w:112px;--t:10s;color:#f6a8c5"><use href="#ticket"/></svg>
+    <svg viewBox="0 0 100 100" style="--x:8%;--y:63%;--mx:6%;--my:77%;--w:134px;--t:7s;color:#5fa8ff"><use href="#ticket"/></svg>
+    <svg viewBox="0 0 100 100" style="--x:79%;--y:12%;--mx:74%;--my:78%;--w:124px;--t:9s;color:#ff6b5a"><use href="#ticket"/></svg>
+    <svg viewBox="0 0 100 100" style="--x:72%;--y:40%;--mx:56%;--my:87%;--w:104px;--t:7.5s;color:#9fd47a"><use href="#ticket"/></svg>
+    <svg viewBox="0 0 100 100" style="--x:82%;--y:62%;--mx:27%;--my:88%;--w:146px;--t:8.5s;color:#fff"><use href="#ticket"/></svg>
+  </div>
+
+  <div class="float" id="stickers" aria-hidden="true" hidden>
+    <svg viewBox="0 0 100 100" style="--x:7%;--y:11%;--mx:4%;--my:4%;--w:148px;--t:9s;color:#ff6b5a" fill="none" stroke="currentColor" stroke-width="3.5" font-weight="900"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="40" stroke-width="1.5"/><text x="50" y="31" font-size="11.5" text-anchor="middle" fill="currentColor" stroke="none">海浜幕張駅</text><path d="M30 62L44 42Q50 39 56 42L70 62Z" fill="currentColor" stroke="none"/><text x="50" y="77" font-size="10" text-anchor="middle" fill="currentColor" stroke="none">記念</text></svg>
+    <svg viewBox="0 0 100 100" style="--x:21%;--y:31%;--mx:28%;--my:4%;--w:112px;--t:7s;color:#ffd34d" fill="none" stroke="currentColor" stroke-width="3.5" font-weight="900"><path d="M50 5L62 19L81 13L80 32L97 42L83 55L93 73L72 72L67 93L50 81L33 93L28 72L7 73L17 55L3 42L20 32L19 13L38 19Z"/><text x="50" y="57.56" font-size="21" text-anchor="middle" fill="currentColor" stroke="none" font-style="italic">OOPS!</text></svg>
+    <svg viewBox="0 0 100 100" style="--x:8%;--y:53%;--mx:5%;--my:77%;--w:138px;--t:8s;color:#9fd47a" fill="none" stroke="currentColor" stroke-width="3.5" font-weight="900"><rect x="4" y="25" width="92" height="50" rx="9"/><rect x="10" y="31" width="80" height="38" rx="5" stroke-width="1.5"/><text x="50" y="58.64" font-size="24" text-anchor="middle" fill="currentColor" stroke="none" font-style="italic">GOOD</text></svg>
+    <svg viewBox="0 0 100 100" style="--x:20%;--y:69%;--mx:27%;--my:87%;--w:96px;--t:10s;color:#ff5a5a" fill="none" stroke="currentColor" stroke-width="3.5" font-weight="900"><use href="#ok"/></svg>
+    <svg viewBox="0 0 100 100" style="--x:81%;--y:10%;--mx:80%;--my:4%;--w:134px;--t:8.5s;color:#5fa8ff" fill="none" stroke="currentColor" stroke-width="3.5" font-weight="900"><path d="M30 4H70L96 30V70L70 96H30L4 70V30Z"/><text x="50" y="30" font-size="14" text-anchor="middle" fill="currentColor" stroke="none">東京駅</text><path stroke-width="4" d="M30 42Q50 47 70 42M33 51H67M38 47L35 70M62 47L65 70"/><text x="50" y="85" font-size="10" text-anchor="middle" fill="currentColor" stroke="none">TOKYO</text></svg>
+    <svg viewBox="0 0 100 100" style="--x:70%;--y:32%;--mx:55%;--my:4%;--w:130px;--t:7.5s;color:#f6a8c5" fill="none" stroke="currentColor" stroke-width="3.5" font-weight="900"><ellipse cx="50" cy="50" rx="47" ry="31"/><ellipse cx="50" cy="50" rx="41" ry="25" stroke-width="1.5"/><text x="50" y="58.64" font-size="24" text-anchor="middle" fill="currentColor" stroke="none" font-style="italic">NICE!</text></svg>
+    <svg viewBox="0 0 100 100" style="--x:83%;--y:51%;--mx:76%;--my:77%;--w:112px;--t:9.5s;color:#5fa8ff" fill="none" stroke="currentColor" stroke-width="3.5" font-weight="900"><use href="#ok"/></svg>
+    <svg viewBox="0 0 100 100" style="--x:71%;--y:69%;--mx:55%;--my:87%;--w:100px;--t:8s;color:#ff6b5a" fill="none" stroke="currentColor" stroke-width="3.5" font-weight="900"><path d="M50 5L62 19L81 13L80 32L97 42L83 55L93 73L72 72L67 93L50 81L33 93L28 72L7 73L17 55L3 42L20 32L19 13L38 19Z"/><text x="50" y="57.56" font-size="21" text-anchor="middle" fill="currentColor" stroke="none" font-style="italic">OOPS!</text></svg>
+  </div>
+
   <div id="dots" aria-hidden="true" hidden><i></i><i></i><i></i><i></i></div>
 
   <div class="scene cover">
@@ -148,11 +239,12 @@ dialog{border:0;border-radius:12px;width:min(360px,92vw)}
   <div class="cols" id="grid"></div>
   <p style="text-align:center;font-size:12px">Horarios sujetos a cambios. Fuente: countdownjapan.jp</p>
   </div>
+  <div class="float" id="deco" aria-hidden="true"></div>
 </main>
 
 <footer id="bar" hidden>
   <button class="btn" id="save">Guardar</button>
-  <button class="btn" id="compare">Comparar</button>
+  <button class="btn" id="compare" hidden>¡Compara!</button>
   <button class="btn" id="stop" hidden>Quitar comparación</button>
 </footer>
 
@@ -167,7 +259,7 @@ dialog{border:0;border-radius:12px;width:min(360px,92vw)}
   <p id="idesc"></p>
   <div id="isongs"></div>
   <p><a id="iyt" target="_blank" rel="noopener"></a></p>
-  <form method="dialog"><button class="btn" id="ipick" value="pick"></button> <button class="btn" value="">Cerrar</button></form>
+  <form method="dialog"><button class="btn" id="ipick"></button><button class="btn" value="">Cerrar</button></form>
 </dialog>
 <div id="toast" role="status" hidden></div>
 
@@ -200,6 +292,33 @@ async function save(nick) {
   $('rename').textContent = nickname + ' ✎';
 }
 
+const savedDays = () => new Set((data || []).map(x => x.date).filter(d => me?.picks.split(',').some(id => id.startsWith(d))));
+const unlocked = () => !!data && savedDays().size === data.length;
+let justSaved = new Set();
+
+function celebrate() {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const burst = el('div', {className: 'burst', ariaHidden: true}, el('b', {textContent: '¡Compara!'}));
+  for (let n = 0; n < 40; n++) {
+    const star = el('i'), a = n * 2.4, r = 15 + (n % 8) * 6;
+    star.style.cssText = `--dx:${Math.cos(a) * r}vmax;--dy:${Math.sin(a) * r}vmax`;
+    burst.append(star);
+  }
+  document.body.append(burst);
+  setTimeout(() => burst.remove(), 2700);
+}
+
+// returns the message for the Save button
+async function saveDaysAndStamp() {
+  const before = savedDays(), wasUnlocked = unlocked(), first = !me.picks;
+  await save(nickname);
+  justSaved = new Set([...savedDays()].filter(d => !before.has(d)));
+  render();
+  justSaved = new Set();
+  if (!wasUnlocked && unlocked()) celebrate();
+  return first ? '¡Guardado!' : '¡Actualizado!';
+}
+
 function stamp(cls, fresh) {
   const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   s.setAttribute('class', `stamp ${cls}${fresh ? ' new' : ''}`);
@@ -212,11 +331,17 @@ function render(fresh) {
   const all = d.stages.flat();
   const first = Math.floor(Math.min(...all.map(s => mins(s[0]))) / 60);
   const last = Math.ceil(Math.max(...all.map(s => mins(s[0]) + s[1])) / 60);
-  const h = 132;
+  const h = matchMedia('(min-width:900px)').matches ? 180 : 132;
+  $('app').style.setProperty('--h', h + 'px');
 
-  $('days').replaceChildren(...data.map((x, i) => el('button',
-    {role: 'tab', ariaSelected: i === day, onclick: () => { day = i; render(); scrollTo(0, 0); }},
-    `${x.date.slice(0, 2)}/${x.date.slice(2)}`, el('small', {textContent: x.dow + '.'}))));
+  const saved = savedDays();
+  $('days').replaceChildren(...data.map((x, i) => {
+    const tab = el('button', {role: 'tab', ariaSelected: i === day, onclick: () => { day = i; render(); scrollTo(0, 0); }},
+      `${x.date.slice(0, 2)}/${x.date.slice(2)}`, el('small', {textContent: x.dow + '.'}));
+    if (saved.has(x.date)) { tab.append(stamp('mine day', justSaved.has(x.date))); tab.title = 'Guardado'; }
+    return tab;
+  }));
+  $('compare').hidden = !unlocked();
 
   const hours = el('div');
   for (let i = first; i < last; i++) hours.append(el('div', {className: 'hour', textContent: i}));
@@ -265,8 +390,7 @@ function openInfo(id, d, time, len, stage, name) {
   $('iyt').href = a.yt ? 'https://www.youtube.com/channel/' + a.yt : yt(name);
   $('iyt').textContent = a.yt ? '▶ Canal de YouTube' : '▶ Buscar en YouTube';
   $('ipick').textContent = picks.has(id) ? 'Quitar OK' : '¡Voy! OK';
-  $('info').returnValue = '';
-  $('info').onclose = () => { if ($('info').returnValue === 'pick') toggle(id, d, mins(time), len); };
+  $('ipick').onclick = () => toggle(id, d, mins(time), len); // the form closes the dialog
   $('info').showModal();
 }
 
@@ -290,6 +414,17 @@ function show(joined) {
   if (joined) render();
 }
 
+// right column on wide screens: reuse a few of the story's floating drawings
+const art = [...document.querySelectorAll('#japan svg'), ...[...document.querySelectorAll('#stickers svg')].slice(0, 2)];
+[0, 6, 1, 3, 2, 7, 4, 5].forEach((k, n) => {
+  const s = art[k].cloneNode(true);
+  s.style.setProperty('--x', n % 2 ? '52%' : '12%');
+  s.style.setProperty('--y', 4 + n * 11.5 + '%');
+  s.style.setProperty('--w', 'min(104px,7vw)');
+  $('deco').append(s);
+});
+matchMedia('(min-width:900px)').addEventListener('change', () => { if (!$('app').hidden) render(); });
+
 // story mode: 0 cover, 1-3 story, 4 nickname
 const scenes = [...document.querySelectorAll('.scene')];
 let step = 0;
@@ -297,6 +432,9 @@ function go(n) {
   step = n;
   scenes.forEach((s, i) => s.hidden = i !== n);
   $('dots').hidden = n === 0;
+  $('tickets').hidden = n !== 2;
+  $('stickers').hidden = n !== 3;
+  $('japan').hidden = n === 2 || n === 3;
   [...$('dots').children].forEach((d, i) => d.classList.toggle('on', i < n));
   $('landing').style.setProperty('--step', n);
   (n === 4 ? $('nick') : scenes[n].querySelector('h2'))?.focus();
@@ -309,7 +447,7 @@ $('join').onsubmit = async e => {
   e.preventDefault();
   try { await save($('nick').value); show(true); } catch (err) { toast(err.message); }
 };
-$('save').onclick = () => save(nickname).then(() => toast('¡Guardado!'), e => toast(e.message));
+$('save').onclick = () => saveDaysAndStamp().then(toast, e => toast(e.message));
 $('rename').onclick = () => {
   const n = prompt('Nuevo nickname', nickname);
   if (n?.trim()) save(n).then(() => render(), e => toast(e.message));
