@@ -1,0 +1,11 @@
+target/
+out/
+.idea/
+*.iml
+*.log
+.env
+.env.*
+*-local.properties
+.gemini/
+.claude/
+.impeccable/

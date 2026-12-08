@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ISXI-COUNTDOWN 2627</title>
+<link rel="preload" href="logo.webp" as="image">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Hiragino Sans","Noto Sans JP",sans-serif;background:#fff;color:#231815}
+button,input{font:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+#landing{--step:0;position:relative;isolation:isolate;overflow:hidden;min-height:100svh;display:grid;grid-template-columns:min(620px,100%);align-content:center;justify-content:center;text-align:center;padding:24px 24px 18svh;color:#fff;background:#04101f}
+/* the horizon from the logo; it rises with every scene */
+#landing::after{content:"";position:absolute;z-index:-1;left:50%;top:calc(88% - var(--step)*3%);width:max(220vw,1400px);aspect-ratio:1;border-radius:50%;translate:-50% 0;
+  background:radial-gradient(circle at 50% 0,#2f86d6,#0d4687 9%,#07264d 20%,#04101f 40%);box-shadow:0 -2px 0 #bfe3ff,0 -14px 42px #3d9be9b3;transition:top .9s cubic-bezier(.16,1,.3,1)}
+.scene{display:grid;justify-items:center;gap:24px;animation:enter .6s cubic-bezier(.16,1,.3,1)}
+@keyframes enter{from{opacity:0;translate:0 18px;filter:blur(6px)}}
+.cover .logo{aspect-ratio:2000/1200;background-size:100% auto;mask:linear-gradient(90deg,#0000,#000 10%,#000 90%,#0000),linear-gradient(#0000,#000 11%,#000 89%,#0000);mask-composite:intersect;mix-blend-mode:lighten}
+.big{margin:0;font:italic 900 clamp(2rem,9vw,3.5rem)/1.05 "Helvetica Neue",Arial,sans-serif;text-transform:uppercase;letter-spacing:-.02em;text-wrap:balance;outline:0}
+.text{margin:0;max-width:30ch;font-size:clamp(1.1rem,4.6vw,1.35rem);line-height:1.5;text-wrap:pretty}
+/* same double ring as the logo's 2627 capsule */
+.capsule{border:5px solid #fff;border-radius:99px;padding:5px;background:#04101f;filter:drop-shadow(0 10px 18px #0009);transition:scale .2s cubic-bezier(.16,1,.3,1)}
+.capsule span{display:block;border-radius:99px;background:#fff;color:#04101f;padding:12px 38px;font:italic 900 1.5rem/1.1 "Helvetica Neue",Arial,sans-serif;text-transform:uppercase}
+.capsule:hover{scale:1.04}.capsule:active{scale:.97}
+.link{background:none;border:0;color:#cfe6ff;text-decoration:underline;text-underline-offset:4px;padding:8px}
+#landing :focus-visible{outline:3px solid #ffd34d;outline-offset:4px}
+#landing ::selection{background:#fff;color:#04101f}
+#dots{position:absolute;top:16px;left:50%;translate:-50% 0;width:min(560px,calc(100% - 32px));display:flex;gap:6px}
+#dots i{flex:1;height:4px;border-radius:4px;background:#ffffff40}
+#dots i.on{background:#fff}
+.stamps{display:flex;gap:12px}
+.stamps .stamp{position:static;width:96px;height:96px;color:#ff5a5a}
+.stamps .stamp.other{color:#5fa8ff}
+@media (prefers-reduced-motion:reduce){.scene{animation:none}#landing::after,.capsule{transition:none}}
+h1{margin:0}
+.logo{display:block;width:100%;aspect-ratio:1640/960;background:#04101f url(logo.webp) center/122% auto}
+#match{background:#04101f;color:#fff;text-align:center;padding:0 4px 10px;font-weight:700}
+#match ul{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;list-style:none;margin:6px 0 0;padding:0}
+#match li{background:#ffffff1a;border-radius:6px;padding:4px 0;font-size:12px;font-weight:400}
+#match b{display:block;font-size:20px}
+.show i{display:block;font-style:normal;font-weight:400;font-size:9px}
+#info h3{margin:0}
+#info a{color:#0063b3}
+#info .btn{color:#fff}
+#join{display:grid;justify-items:center;gap:20px;width:100%}
+#nick{width:min(320px,100%);padding:14px 20px;border:3px solid #fff;border-radius:99px;background:#fff;color:#04101f;text-align:center;font-size:1.25rem;font-weight:700;caret-color:#0063b3}
+#nick::placeholder{color:#4a5b70;font-weight:400}
+.btn{padding:10px 18px;border:0;border-radius:8px;background:#0b6fa4;color:#fff;font-weight:700}
+main{max-width:720px;margin:auto;padding-bottom:90px}
+header{position:sticky;top:0;z-index:5;background:#fff}
+.top{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#0069c2;color:#fff;font-weight:800}
+.top button{background:none;border:1px solid #fff;border-radius:6px;color:#fff}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+nav button{border:0;background:#e8f4ff;padding:8px 0;font-weight:800}
+nav button small{display:block}
+nav button[aria-selected=true]{background:#0069c2;color:#fff}
+.cols{display:grid;grid-template-columns:34px repeat(4,1fr);gap:3px;padding:0 4px}
+.stage{padding:8px 0;color:#231815;font-weight:800;font-size:12px;text-align:center}
+#grid{position:relative}
+.col{position:relative;background:repeating-linear-gradient(#e8e8e8 0 calc(var(--h)/6 - 1px),#ccc 0 calc(var(--h)/6))}
+.hour{height:var(--h);background:#231815;color:#fff;display:grid;place-content:center;font-weight:700;border-bottom:1px solid #fff}
+:root{--h:132px}
+.show{display:flex;flex-direction:column;align-items:flex-start;position:absolute;left:0;right:0;border:0;padding:2px 3px;text-align:left;overflow:hidden;font-size:11px;line-height:1.15;font-weight:700;color:#231815;overflow-wrap:anywhere}
+.show small{display:block;font-weight:400;font-size:9px}
+.stamp{position:absolute;right:1px;bottom:1px;width:36px;height:36px;max-height:100%;color:#b30000;transform:rotate(-14deg);pointer-events:none}
+.stamp.other{color:#0047d6;right:auto;left:1px;transform:rotate(11deg)}
+.stamp.new{animation:stamp .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes stamp{from{transform:scale(3.5) rotate(-35deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.stamp.new{animation:none}}
+footer{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;justify-content:center;padding:10px;background:#231815;z-index:5}
+#toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:#000d;color:#fff;padding:10px 16px;border-radius:8px;z-index:9;width:max-content;max-width:92vw}
+dialog{border:0;border-radius:12px;width:min(360px,92vw)}
+#people div{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #ddd}
+#legend{text-align:center;font-weight:700;padding:6px}
+@media (min-width:900px){
+  #app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,640px);max-width:none;padding:0}
+  .side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;background:#04101f}
+  .side>*{width:min(100%,760px);margin-inline:auto}
+  .board{padding-bottom:90px}
+  footer{left:auto;width:640px}
+  #toast{left:calc(100% - 320px)}
+}
+@media (max-width:360px){footer{gap:4px;padding:8px 4px}footer .btn{padding:8px;font-size:13px}}
+</style>
+</head>
+<body>
+<svg hidden><symbol id="ok" viewBox="0 0 100 100" fill="none" stroke="currentColor">
+  <circle cx="50" cy="50" r="45" stroke-width="7" stroke-linecap="round" stroke-dasharray="262 21" transform="rotate(-60 50 50)"/>
+  <circle cx="37" cy="50" r="17" stroke-width="8"/>
+  <path d="M63 31V69M82 31L65 51L83 69" stroke-width="8"/>
+</symbol></svg>
+
+<section id="landing" hidden>
+  <div id="dots" aria-hidden="true" hidden><i></i><i></i><i></i><i></i></div>
+
+  <div class="scene cover">
+    <h1 class="logo" role="img" aria-label="isxi presenta: ISXI-COUNTDOWN 2627"></h1>
+    <button class="capsule" id="start"><span>Comenzar</span></button>
+  </div>
+
+  <div class="scene" hidden>
+    <h2 class="big" tabindex="-1">¡Llegaste a Japón!</h2>
+    <p class="text">Es fin de año, hace frío y la ciudad ya está en cuenta regresiva.</p>
+    <button class="capsule next"><span>Siguiente</span></button>
+    <button class="link back">Atrás</button>
+  </div>
+
+  <div class="scene" hidden>
+    <h2 class="big" tabindex="-1">Isxida consiguió los boletos</h2>
+    <p class="text">Van al Countdown Festival, el festival de música japonesa más grande de fin de año.</p>
+    <button class="capsule next"><span>Siguiente</span></button>
+    <button class="link back">Atrás</button>
+  </div>
+
+  <div class="scene" hidden>
+    <h2 class="big" tabindex="-1">Arma tu horario</h2>
+    <p class="text">Marca las bandas que vas a ver y revisa qué tanto haces match con el grupo.</p>
+    <div class="stamps" aria-hidden="true"><svg class="stamp new"><use href="#ok"/></svg><svg class="stamp other new"><use href="#ok"/></svg></div>
+    <button class="capsule next"><span>Siguiente</span></button>
+    <button class="link back">Atrás</button>
+  </div>
+
+  <div class="scene" hidden>
+    <h2 class="big" tabindex="-1">¿Cuál es tu nickname?</h2>
+    <p class="text">Así te va a reconocer el grupo.</p>
+    <form id="join">
+      <input id="nick" maxlength="20" required placeholder="Tu nickname" aria-label="Tu nickname" autocomplete="nickname">
+      <button class="capsule"><span>Entrar</span></button>
+    </form>
+    <button class="link back">Atrás</button>
+  </div>
+</section>
+
+<main id="app" hidden>
+  <div class="side">
+  <div class="logo" role="img" aria-label="isxi presenta: ISXI-COUNTDOWN 2627"></div>
+  <div id="match" hidden></div>
+  </div>
+  <div class="board">
+  <header>
+    <div class="top"><span>ISXI-COUNTDOWN 2627</span><button id="rename" title="Cambiar nickname"></button></div>
+    <nav id="days" role="tablist"></nav>
+    <div id="legend" hidden></div>
+    <div class="cols" id="stages"></div>
+  </header>
+  <div class="cols" id="grid"></div>
+  <p style="text-align:center;font-size:12px">Horarios sujetos a cambios. Fuente: countdownjapan.jp</p>
+  </div>
+</main>
+
+<footer id="bar" hidden>
+  <button class="btn" id="save">Guardar</button>
+  <button class="btn" id="compare">Comparar</button>
+  <button class="btn" id="stop" hidden>Quitar comparación</button>
+</footer>
+
+<dialog id="dlg">
+  <h3>¿Con quién comparar?</h3>
+  <div id="people"></div>
+  <form method="dialog"><p><button class="btn">Cerrar</button></p></form>
+</dialog>
+<dialog id="info" aria-labelledby="iname">
+  <h3 id="iname"></h3>
+  <p id="imeta"></p>
+  <p id="idesc"></p>
+  <div id="isongs"></div>
+  <p><a id="iyt" target="_blank" rel="noopener"></a></p>
+  <form method="dialog"><button class="btn" id="ipick" value="pick"></button> <button class="btn" value="">Cerrar</button></form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const STAGES = [['EARTH','#1e9fda'],['GALAXY','#bbb'],['COSMO','#c97ba9'],['MOON','#e0b217']];
+let data, artists, me, nickname = '', picks = new Set(), other = null, day = 0;
+const DRAFT = 'isxi-draft';
+
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const mins = t => { const [h, m] = t.split(':'); return h * 60 + +m; };
+const split = s => new Set(s ? s.split(',') : []);
+
+function toast(msg) {
+  $('toast').textContent = msg; $('toast').hidden = false;
+  clearTimeout(toast.t); toast.t = setTimeout(() => $('toast').hidden = true, 2500);
+}
+
+async function api(path, body) {
+  const r = await fetch('api/' + path, body && {method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+  if (r.status === 204) return null;
+  const json = await r.json().catch(() => ({}));
+  if (!r.ok) throw Error(json.error || 'Error del servidor, intenta de nuevo');
+  return json;
+}
+
+async function save(nick) {
+  me = await api('me', {nickname: nick, picks: [...picks]});
+  nickname = me.nickname; localStorage.removeItem(DRAFT);
+  $('rename').textContent = nickname + ' ✎';
+}
+
+function stamp(cls, fresh) {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  s.setAttribute('class', `stamp ${cls}${fresh ? ' new' : ''}`);
+  s.innerHTML = '<use href="#ok"/>';
+  return s;
+}
+
+function render(fresh) {
+  const d = data[day];
+  const all = d.stages.flat();
+  const first = Math.floor(Math.min(...all.map(s => mins(s[0]))) / 60);
+  const last = Math.ceil(Math.max(...all.map(s => mins(s[0]) + s[1])) / 60);
+  const h = 132;
+
+  $('days').replaceChildren(...data.map((x, i) => el('button',
+    {role: 'tab', ariaSelected: i === day, onclick: () => { day = i; render(); scrollTo(0, 0); }},
+    `${x.date.slice(0, 2)}/${x.date.slice(2)}`, el('small', {textContent: x.dow + '.'}))));
+
+  const hours = el('div');
+  for (let i = first; i < last; i++) hours.append(el('div', {className: 'hour', textContent: i}));
+
+  $('grid').replaceChildren(hours, ...d.stages.map((shows, stage) => {
+    const col = el('div', {className: 'col'});
+    for (const [time, len, name] of shows) {
+      const id = `${d.date}-${stage}-${mins(time)}`;
+      const b = el('button', {className: 'show', ariaPressed: picks.has(id), onclick: () => openInfo(id, d, time, len, stage, name)},
+        el('small', {textContent: time + '〜'}), name);
+      if (artists[name]?.r) b.append(el('i', {textContent: `(${artists[name].r})`}));
+      b.style.cssText = `top:${(mins(time) - first * 60) * h / 60}px;height:${len * h / 60}px;background:${STAGES[stage][1]}`;
+      if (len < 20) { b.style.whiteSpace = 'nowrap'; b.style.flexDirection = 'row'; b.style.gap = '2px'; }
+      if (picks.has(id)) b.append(stamp('mine', id === fresh));
+      if (other?.picks.has(id)) b.append(stamp('other'));
+      col.append(b);
+    }
+    return col;
+  }));
+
+  $('legend').hidden = $('match').hidden = $('stop').hidden = !other;
+  if (other) $('match').replaceChildren(`Match con ${other.nickname}`, el('ul', {}, ...data.map(x => {
+    const pct = match(picks, other.picks, x.date);
+    return el('li', {}, el('b', {textContent: pct === null ? '—' : pct + '%'}), `${x.date.slice(0, 2)}/${x.date.slice(2)}`);
+  })));
+  if (other) $('legend').replaceChildren(
+    el('span', {textContent: `● ${nickname} (tú)  `, style: 'color:#b30000'}),
+    el('span', {textContent: `● ${other.nickname}`, style: 'color:#0047d6'}));
+}
+
+// % of the shows either of us picked that day that we both picked
+function match(a, b, date) {
+  const all = [...new Set([...a, ...b])].filter(id => id.startsWith(date));
+  return all.length ? Math.round(100 * all.filter(id => a.has(id) && b.has(id)).length / all.length) : null;
+}
+
+const yt = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+
+function openInfo(id, d, time, len, stage, name) {
+  const a = artists[name] || {};
+  $('iname').textContent = a.r ? `${name} (${a.r})` : name;
+  $('imeta').textContent = `${STAGES[stage][0]} · ${time}〜` + (a.y ? ` · Desde ${a.y}` : '');
+  $('idesc').textContent = a.d || 'Sin descripción disponible.';
+  $('isongs').replaceChildren(...(a.s?.length ? [el('b', {textContent: 'Top canciones'}), el('ol', {}, ...a.s.map(s =>
+    el('li', {}, el('a', {href: yt(name + ' ' + s), target: '_blank', rel: 'noopener', textContent: s}))))] : []));
+  $('iyt').href = a.yt ? 'https://www.youtube.com/channel/' + a.yt : yt(name);
+  $('iyt').textContent = a.yt ? '▶ Canal de YouTube' : '▶ Buscar en YouTube';
+  $('ipick').textContent = picks.has(id) ? 'Quitar OK' : '¡Voy! OK';
+  $('info').returnValue = '';
+  $('info').onclose = () => { if ($('info').returnValue === 'pick') toggle(id, d, mins(time), len); };
+  $('info').showModal();
+}
+
+function toggle(id, d, start, len) {
+  if (!picks.delete(id)) {
+    for (let stage = 0; stage < d.stages.length; stage++)
+      for (const [time, l, name] of d.stages[stage]) {
+        const s = mins(time);
+        if (picks.has(`${d.date}-${stage}-${s}`) && start < s + l && s < start + len)
+          return toast(`Choca con ${name} (${time}). Quítalo primero.`);
+      }
+    picks.add(id);
+  }
+  localStorage.setItem(DRAFT, [...picks]); // unsaved progress survives closing the tab
+  render(id);
+}
+
+function show(joined) {
+  $('landing').hidden = joined;
+  $('app').hidden = $('bar').hidden = !joined;
+  if (joined) render();
+}
+
+// story mode: 0 cover, 1-3 story, 4 nickname
+const scenes = [...document.querySelectorAll('.scene')];
+let step = 0;
+function go(n) {
+  step = n;
+  scenes.forEach((s, i) => s.hidden = i !== n);
+  $('dots').hidden = n === 0;
+  [...$('dots').children].forEach((d, i) => d.classList.toggle('on', i < n));
+  $('landing').style.setProperty('--step', n);
+  (n === 4 ? $('nick') : scenes[n].querySelector('h2'))?.focus();
+}
+$('start').onclick = () => me ? show(true) : go(1);
+document.querySelectorAll('.next').forEach(b => b.onclick = () => go(step + 1));
+document.querySelectorAll('.back').forEach(b => b.onclick = () => go(step - 1));
+
+$('join').onsubmit = async e => {
+  e.preventDefault();
+  try { await save($('nick').value); show(true); } catch (err) { toast(err.message); }
+};
+$('save').onclick = () => save(nickname).then(() => toast('¡Guardado!'), e => toast(e.message));
+$('rename').onclick = () => {
+  const n = prompt('Nuevo nickname', nickname);
+  if (n?.trim()) save(n).then(() => render(), e => toast(e.message));
+};
+$('compare').onclick = async () => {
+  const missing = data.filter(x => ![...picks].some(id => id.startsWith(x.date)));
+  if (missing.length) return toast('Para comparar, marca al menos una banda en: ' + missing.map(x => x.date.slice(0, 2) + '/' + x.date.slice(2)).join(', '));
+  try {
+    await save(nickname); // comparing always uses what is on screen
+    const people = (await api('people')).filter(p => p.id !== me.id);
+    $('people').replaceChildren(...people.map(p => el('div', {}, p.nickname,
+      el('button', {className: 'btn', textContent: 'Comparar',
+        onclick: () => { other = {nickname: p.nickname, picks: split(p.picks)}; $('dlg').close(); render(); scrollTo(0, 0); }}))));
+    if (!people.length) $('people').textContent = 'Todavía no hay nadie más.';
+    $('dlg').showModal();
+  } catch (err) { toast(err.message); }
+};
+$('stop').onclick = () => { other = null; render(); };
+$('stages').append(el('div'), ...STAGES.map(([n, c]) => el('div', {className: 'stage', textContent: n, style: 'background:' + c})));
+
+(async () => {
+  try {
+    [data, artists] = await Promise.all(['timetable.json', 'artists.json'].map(async u => (await fetch(u)).json()));
+    me = await api('me');
+    if (me) { nickname = me.nickname; picks = split(me.picks); $('rename').textContent = nickname + ' ✎'; }
+    const draft = localStorage.getItem(DRAFT);
+    if (me && draft !== null) { picks = split(draft); toast('Recuperé tu progreso sin guardar'); }
+    show(false); // everyone starts on the cover; registered users skip the story
+  } catch (err) { toast(err.message); }
+})();
+</script>
+</body>
+</html>
