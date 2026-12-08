@@ -84,7 +84,7 @@ nav button[aria-selected=true]{background:#0069c2;color:#fff}
 footer{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;justify-content:center;padding:10px;background:#231815;z-index:5}
 #toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:#000d;color:#fff;padding:10px 16px;border-radius:8px;z-index:9;width:max-content;max-width:92vw}
 dialog{border:0;border-radius:12px;width:min(360px,92vw)}
-#people div{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #ddd}
+#people div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;overflow-wrap:anywhere;padding:6px 0;border-bottom:1px solid #ddd}
 #legend{text-align:center;font-weight:700;padding:6px}
 #deco{display:none}
 nav button{position:relative}
@@ -139,6 +139,8 @@ nav button:not(.done)::after{content:"";position:absolute;top:3px;right:3px;widt
 main{padding-bottom:150px}
 #toast{bottom:135px}
 @media (min-width:900px){main#app{padding-bottom:0}.board{padding-bottom:150px}nav button:not(.done)::after{width:24px;height:24px;top:8px;right:8px}}
+#people strong{min-width:4ch;text-align:center;font-variant-numeric:tabular-nums}
+#people strong small{display:block;font-weight:400;font-size:.7rem;color:#4a5b70}
 </style>
 </head>
 <body>
@@ -476,7 +478,10 @@ $('compare').onclick = async () => {
   try {
     await save(nickname); // comparing always uses what is on screen
     const people = (await api('people')).filter(p => p.id !== me.id);
+    // share of the festival days that person has at least one saved pick in
+    const filled = p => { const ids = [...split(p.picks)]; return data.filter(x => ids.some(id => id.startsWith(x.date))).length; };
     $('people').replaceChildren(...people.map(p => el('div', {}, p.nickname,
+      el('strong', {}, Math.round(100 * filled(p) / data.length) + '%', el('small', {textContent: `${filled(p)}/${data.length} días`})),
       el('button', {className: 'btn', textContent: 'Comparar',
         onclick: () => { other = {nickname: p.nickname, picks: split(p.picks)}; $('dlg').close(); render(); scrollTo(0, 0); }}))));
     if (!people.length) $('people').textContent = 'Todavía no hay nadie más.';
